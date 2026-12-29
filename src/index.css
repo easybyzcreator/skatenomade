@@ -1,0 +1,1048 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-body: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-lora: "Lora", Georgia, serif;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-cursive: "Great Vibes", cursive;
+}
+
+html {
+  background-color: var(--surface-color, #ffffff);
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  color: var(--text-color, #000000);
+  background-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+input, textarea, select, button {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+input, textarea, select {
+  color: #111827; /* Force dark text for form fields on light surfaces */
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #111827 !important;
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.vitrine-search-input::placeholder {
+  color: var(--vitrine-placeholder, currentColor);
+  opacity: 0.94;
+}
+
+/* Hide spin-buttons for input type=number */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.glass {
+  @apply backdrop-blur-md border;
+  border-color: var(--primary-border, rgba(255, 255, 255, 0.24));
+  background-color: var(--glass-color, rgba(255, 255, 255, 0.74));
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 40px rgba(0, 0, 0, 0.16);
+}
+
+/* Automatic Luxury Dark Mode for Admin Panel (forces crisp white typography on dark glass) */
+.admin-dark-mode {
+  --text-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Headings follow the surface's --text-color variable while yielding cleanly to explicit Tailwind text-* utilities (e.g. inside LiveThemePreview) */
+@layer base {
+  :where(.admin-dark-mode) :where(h1, h2, h3, h4, h5, h6) {
+    color: var(--text-color, #ffffff);
+  }
+}
+
+.admin-dark-mode .glass {
+  --text-color: #ffffff;
+  background-color: rgba(16, 13, 11, 0.56);
+  border-color: rgba(255, 245, 230, 0.18);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px rgba(0, 0, 0, 0.36);
+}
+
+/* Zero-specificity dark-glass text & form defaults: overrides Tailwind @layer utilities on dark glass,
+   while ALWAYS yielding cleanly to any white/light box, button, or input below. */
+:where(.admin-dark-mode .glass) :where(
+  .text-black,
+  .text-gray-900,
+  .text-gray-800,
+  .text-gray-700,
+  .text-stone-900,
+  .text-stone-800,
+  .text-stone-700
+) {
+  color: #f8f5f0;
+}
+
+:where(.admin-dark-mode .glass) :where(
+  .text-gray-600,
+  .text-gray-500,
+  .text-stone-600,
+  .text-stone-500
+) {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.admin-dark-mode :where(.glass) input:where(:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="file"])),
+.admin-dark-mode :where(.glass) textarea,
+.admin-dark-mode :where(.glass) select {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 245, 230, 0.18);
+  color: #ffffff;
+}
+
+.admin-dark-mode :where(.glass) input::placeholder,
+.admin-dark-mode :where(.glass) textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.admin-dark-mode :where(.glass) option {
+  background-color: #1a1614;
+  color: #ffffff;
+}
+
+/* Admin Panel Main Cards ONLY: frosted milky-white glass (high legibility, dark text) while keeping Sidebar dark */
+.admin-light-cards .glass {
+  --text-color: #111827;
+  background-color: rgba(252, 252, 250, 0.86) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #111827;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 40px rgba(0, 0, 0, 0.2);
+}
+
+.admin-light-cards .glass :where(h1, h2, h3, h4, h5, h6):not(.live-preview-viewport):not(.live-preview-viewport *) {
+  color: #111827;
+}
+
+.admin-light-cards .glass :where(
+  .text-black,
+  .text-gray-900,
+  .text-gray-800,
+  .text-gray-700,
+  .text-stone-900,
+  .text-stone-800,
+  .text-stone-700
+):not(.live-preview-viewport):not(.live-preview-viewport *) {
+  color: #111827;
+}
+
+.admin-light-cards .glass :where(
+  .text-gray-600,
+  .text-gray-500,
+  .text-stone-600,
+  .text-stone-500
+):not(.live-preview-viewport):not(.live-preview-viewport *) {
+  color: #4b5563;
+}
+
+.admin-light-cards .glass :where(.text-gray-400, .text-stone-400):not(.live-preview-viewport):not(.live-preview-viewport *) {
+  color: #6b7280;
+}
+
+/* Deepen light pastel accent text inside frosted-white admin cards so badges & labels stay crisp */
+.admin-light-cards .glass :where(.text-emerald-400, .text-emerald-300, .text-emerald-200, .text-green-400, .text-green-300):not(.live-preview-viewport):not(.live-preview-viewport *) {
+  color: #047857;
+}
+
+.admin-light-cards .glass :where(.text-amber-400, .text-amber-300, .text-amber-200):not(.live-preview-viewport):not(.live-preview-viewport *) {
+  color: #b45309;
+}
+
+.admin-light-cards .glass :where(.text-sky-400, .text-sky-300, .text-blue-400, .text-blue-300):not(.live-preview-viewport):not(.live-preview-viewport *) {
+  color: #0369a1;
+}
+
+.admin-light-cards .glass :where(.text-red-300, .text-red-400, .text-rose-300, .text-rose-400):not(.live-preview-viewport):not(.live-preview-viewport *) {
+  color: #b91c1c;
+}
+
+.admin-light-cards .glass :where(.text-purple-400, .text-purple-300):not(.live-preview-viewport):not(.live-preview-viewport *) {
+  color: #6d28d9;
+}
+
+/* Crisp light modals in Admin Panel */
+.admin-light-modal {
+  --text-color: #111827;
+  color: #111827;
+}
+
+.admin-light-modal :where(h1, h2, h3, h4, h5, h6) {
+  color: #111827;
+}
+
+.admin-light-modal input:where(:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="file"])),
+.admin-light-modal textarea,
+.admin-light-modal select {
+  background-color: #ffffff;
+  border-color: rgba(15, 23, 42, 0.2);
+  color: #111827;
+}
+
+.admin-light-modal input::placeholder,
+.admin-light-modal textarea::placeholder {
+  color: #6b7280;
+}
+
+.admin-light-modal option {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+/* Crisp subtle neutral borders inside frosted-white admin cards (overrides pale dark-mode theme.primaryBorder) */
+.admin-light-cards .glass :where(.border, .border-t, .border-b, .border-l, .border-r):not(.live-preview-viewport):not(.live-preview-viewport *):not([class*="border-emerald"]):not([class*="border-green"]):not([class*="border-red"]):not([class*="border-amber"]):not([class*="border-blue"]):not([class*="border-sky"]):not([class*="border-purple"]):not([class*="border-pink"]) {
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+/* Crisp light inputs, textareas, and selects inside frosted-white admin cards */
+.admin-light-cards .glass input:where(:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="file"])):not(.live-preview-viewport *),
+.admin-light-cards .glass textarea:not(.live-preview-viewport *),
+.admin-light-cards .glass select:not(.live-preview-viewport *) {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.2);
+  color: #111827;
+}
+
+.admin-light-cards .glass input:not(.live-preview-viewport *)::placeholder,
+.admin-light-cards .glass textarea:not(.live-preview-viewport *)::placeholder {
+  color: #6b7280;
+}
+
+.admin-light-cards .glass option:not(.live-preview-viewport *) {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+/* Boost semi-transparent light boxes inside dark glass to crisp ivory/white so they never look muddy gray */
+.admin-dark-mode .glass :is(
+  .bg-stone-50\/70,
+  .bg-stone-50\/60,
+  .bg-gray-50\/70,
+  .bg-white\/75,
+  .bg-white\/70,
+  .bg-white\/60,
+  .bg-white\/50,
+  .bg-white\/40
+):not(input):not(textarea):not(select) {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+
+/* ANY white or light-tinted box, card, label, or button inside Admin Dark Mode ALWAYS forces crisp dark/black text */
+.admin-dark-mode :is(
+  .bg-white,
+  .bg-white\/95,
+  .bg-white\/90,
+  .bg-white\/85,
+  .bg-white\/80,
+  .bg-white\/75,
+  .bg-white\/70,
+  .bg-white\/60,
+  .bg-white\/50,
+  .bg-white\/40,
+  .bg-stone-50,
+  .bg-stone-50\/70,
+  .bg-stone-50\/60,
+  .bg-stone-50\/50,
+  .bg-stone-100,
+  .bg-stone-200,
+  .bg-gray-50,
+  .bg-gray-50\/70,
+  .bg-gray-100,
+  .bg-gray-100\/50,
+  .bg-gray-200,
+  .bg-gray-200\/80,
+  .bg-amber-50,
+  .bg-amber-50\/90,
+  .bg-amber-50\/70,
+  .bg-amber-50\/60,
+  .bg-amber-100,
+  .bg-amber-100\/70,
+  .bg-amber-200,
+  .bg-emerald-50,
+  .bg-emerald-50\/80,
+  .bg-emerald-50\/70,
+  .bg-emerald-50\/40,
+  .bg-emerald-100,
+  .bg-emerald-100\/80,
+  .bg-green-50,
+  .bg-green-100,
+  .bg-teal-50\/70,
+  .bg-teal-100\/70,
+  .bg-blue-50,
+  .bg-sky-50,
+  .bg-sky-100,
+  .bg-purple-50,
+  .bg-purple-100,
+  .bg-pink-100
+):not(input):not(textarea):not(select) {
+  --text-color: #111827;
+  color: #111827;
+}
+
+/* Restore crisp black/dark text for all neutral text classes & headings inside any white/light box */
+.admin-dark-mode :is(
+  .bg-white,
+  .bg-white\/95,
+  .bg-white\/90,
+  .bg-white\/85,
+  .bg-white\/80,
+  .bg-white\/75,
+  .bg-white\/70,
+  .bg-white\/60,
+  .bg-white\/50,
+  .bg-white\/40,
+  .bg-stone-50,
+  .bg-stone-50\/70,
+  .bg-stone-50\/60,
+  .bg-stone-50\/50,
+  .bg-stone-100,
+  .bg-stone-200,
+  .bg-gray-50,
+  .bg-gray-50\/70,
+  .bg-gray-100,
+  .bg-gray-100\/50,
+  .bg-gray-200,
+  .bg-gray-200\/80,
+  .bg-amber-50,
+  .bg-amber-50\/90,
+  .bg-amber-50\/70,
+  .bg-amber-50\/60,
+  .bg-amber-100,
+  .bg-amber-100\/70,
+  .bg-amber-200,
+  .bg-emerald-50,
+  .bg-emerald-50\/80,
+  .bg-emerald-50\/70,
+  .bg-emerald-50\/40,
+  .bg-emerald-100,
+  .bg-emerald-100\/80,
+  .bg-green-50,
+  .bg-green-100,
+  .bg-teal-50\/70,
+  .bg-teal-100\/70,
+  .bg-blue-50,
+  .bg-sky-50,
+  .bg-sky-100,
+  .bg-purple-50,
+  .bg-purple-100,
+  .bg-pink-100
+) :is(h1, h2, h3, h4, h5, h6, .text-black, .text-gray-900, .text-gray-800, .text-gray-700, .text-stone-900, .text-stone-800, .text-stone-700) {
+  color: #111827;
+}
+
+.admin-dark-mode :is(
+  .bg-white,
+  .bg-white\/95,
+  .bg-white\/90,
+  .bg-white\/85,
+  .bg-white\/80,
+  .bg-white\/75,
+  .bg-white\/70,
+  .bg-white\/60,
+  .bg-white\/50,
+  .bg-white\/40,
+  .bg-stone-50,
+  .bg-stone-50\/70,
+  .bg-stone-50\/60,
+  .bg-stone-50\/50,
+  .bg-stone-100,
+  .bg-stone-200,
+  .bg-gray-50,
+  .bg-gray-50\/70,
+  .bg-gray-100,
+  .bg-gray-100\/50,
+  .bg-gray-200,
+  .bg-gray-200\/80,
+  .bg-amber-50,
+  .bg-amber-50\/90,
+  .bg-amber-50\/70,
+  .bg-amber-50\/60,
+  .bg-amber-100,
+  .bg-amber-100\/70,
+  .bg-amber-200,
+  .bg-emerald-50,
+  .bg-emerald-50\/80,
+  .bg-emerald-50\/70,
+  .bg-emerald-50\/40,
+  .bg-emerald-100,
+  .bg-emerald-100\/80,
+  .bg-green-50,
+  .bg-green-100,
+  .bg-teal-50\/70,
+  .bg-teal-100\/70,
+  .bg-blue-50,
+  .bg-sky-50,
+  .bg-sky-100,
+  .bg-purple-50,
+  .bg-purple-100,
+  .bg-pink-100
+) :is(.text-gray-600, .text-gray-500, .text-stone-600, .text-stone-500) {
+  color: #4b5563;
+}
+
+.admin-dark-mode :is(
+  .bg-white,
+  .bg-white\/95,
+  .bg-white\/90,
+  .bg-white\/85,
+  .bg-white\/80,
+  .bg-white\/75,
+  .bg-white\/70,
+  .bg-white\/60,
+  .bg-white\/50,
+  .bg-white\/40,
+  .bg-stone-50,
+  .bg-stone-50\/70,
+  .bg-stone-50\/60,
+  .bg-stone-50\/50,
+  .bg-stone-100,
+  .bg-stone-200,
+  .bg-gray-50,
+  .bg-gray-50\/70,
+  .bg-gray-100,
+  .bg-gray-100\/50
+) :is(.text-gray-400, .text-stone-400) {
+  color: #6b7280;
+}
+
+/* Inputs, textareas, and selects inside ANY light box — or directly styled with bg-white/bg-stone-50 — always stay crisp white with black text */
+.admin-dark-mode :is(
+  .bg-white,
+  .bg-white\/95,
+  .bg-white\/90,
+  .bg-white\/85,
+  .bg-white\/80,
+  .bg-white\/75,
+  .bg-white\/70,
+  .bg-white\/60,
+  .bg-white\/50,
+  .bg-white\/40,
+  .bg-stone-50,
+  .bg-stone-50\/70,
+  .bg-stone-50\/60,
+  .bg-stone-50\/50,
+  .bg-stone-100,
+  .bg-gray-50,
+  .bg-gray-50\/70,
+  .bg-gray-100,
+  .bg-gray-100\/50,
+  .bg-amber-50,
+  .bg-amber-50\/90,
+  .bg-amber-50\/70,
+  .bg-emerald-50,
+  .bg-emerald-50\/70
+) :is(input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select),
+.admin-dark-mode :is(input, textarea, select):is(.bg-white, .bg-white\/95, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-white\/60, .bg-stone-50, .bg-stone-50\/50, .bg-gray-50) {
+  background-color: #ffffff;
+  border-color: #d6d3d1;
+  color: #111827;
+}
+
+.admin-dark-mode :is(
+  .bg-white,
+  .bg-white\/95,
+  .bg-white\/90,
+  .bg-white\/85,
+  .bg-white\/80,
+  .bg-white\/75,
+  .bg-white\/70,
+  .bg-white\/60,
+  .bg-white\/50,
+  .bg-white\/40,
+  .bg-stone-50,
+  .bg-stone-50\/70,
+  .bg-stone-50\/60,
+  .bg-stone-50\/50,
+  .bg-stone-100,
+  .bg-gray-50,
+  .bg-gray-50\/70,
+  .bg-gray-100
+) :is(input::placeholder, textarea::placeholder),
+.admin-dark-mode :is(input, textarea):is(.bg-white, .bg-white\/95, .bg-white\/90, .bg-white\/85, .bg-white\/80, .bg-white\/60, .bg-stone-50, .bg-stone-50\/50, .bg-gray-50)::placeholder {
+  color: #6b7280;
+}
+
+.admin-dark-mode :is(
+  .bg-white,
+  .bg-white\/95,
+  .bg-white\/90,
+  .bg-white\/85,
+  .bg-white\/80,
+  .bg-stone-50,
+  .bg-stone-50\/70,
+  .bg-stone-100,
+  .bg-gray-50,
+  .bg-gray-100
+) option {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+/* Preserve crisp white text on intentional dark buttons & badges even when nested inside white cards */
+.admin-dark-mode :is(
+  .bg-black,
+  .bg-gray-900,
+  .bg-gray-800,
+  .bg-stone-900,
+  .bg-stone-950,
+  .bg-stone-800,
+  .bg-slate-800,
+  .bg-emerald-600,
+  .bg-emerald-700,
+  .bg-emerald-800,
+  .bg-green-600,
+  .bg-green-700,
+  .bg-teal-600,
+  .bg-red-600,
+  .bg-red-700,
+  .bg-rose-600,
+  .bg-amber-600,
+  .bg-amber-700,
+  .bg-amber-900,
+  .bg-purple-600
+),
+.admin-dark-mode :is(
+  .bg-black,
+  .bg-gray-900,
+  .bg-gray-800,
+  .bg-stone-900,
+  .bg-stone-950,
+  .bg-stone-800,
+  .bg-slate-800,
+  .bg-emerald-600,
+  .bg-emerald-700,
+  .bg-emerald-800,
+  .bg-green-600,
+  .bg-green-700,
+  .bg-teal-600,
+  .bg-red-600,
+  .bg-red-700,
+  .bg-rose-600,
+  .bg-amber-600,
+  .bg-amber-700,
+  .bg-amber-900,
+  .bg-purple-600
+) :is(span, p, h1, h2, h3, h4, h5, h6, strong, small) {
+  --text-color: #ffffff;
+  color: #ffffff;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--text-color, #111827);
+  }
+}
+
+.font-script,
+.font-cursive,
+.font-great-vibes {
+  font-family: 'Great Vibes', cursive !important;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', Georgia, serif !important;
+}
+
+.font-lora {
+  font-family: 'Lora', Georgia, serif !important;
+}
+
+.font-display-condensed {
+  font-family: 'Anton', 'Oswald', Impact, sans-serif !important;
+}
+
+.font-oswald {
+  font-family: 'Oswald', 'Roboto', sans-serif !important;
+}
+
+.force-dark-headings h1,
+.force-dark-headings h2,
+.force-dark-headings h3,
+.force-dark-headings h4,
+.force-dark-headings h5,
+.force-dark-headings h6 {
+  color: var(--modal-heading-color, var(--text-color, #000000));
+}
+
+/* Totem-only +65% modal enlargement (never applied to Mobile /order) */
+.totem-modal-enlarged {
+  --totem-zoom: 1.18;
+  zoom: var(--totem-zoom);
+  max-height: calc(92vh / var(--totem-zoom)) !important;
+  max-width: min(var(--totem-base-max-w, 42rem), calc(94vw / var(--totem-zoom))) !important;
+}
+
+@media (min-width: 640px) {
+  .totem-modal-enlarged {
+    --totem-zoom: 1.38;
+  }
+}
+
+@media (min-width: 900px) {
+  .totem-modal-enlarged {
+    --totem-zoom: 1.65;
+  }
+}
+
+/* Official Contract PDF / Print Layout */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body.printing-contract-modal * {
+    visibility: hidden;
+  }
+
+  body.printing-contract-modal .contract-print-sheet,
+  body.printing-contract-modal .contract-print-sheet * {
+    visibility: visible;
+  }
+
+  body.printing-contract-modal .contract-print-sheet {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .contract-print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .contract-print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* Smooth compositor-only marquee animations for /site ("Skate Nômade") */
+@keyframes damas-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes damas-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.damas-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: damas-marquee-left 34s linear infinite;
+}
+
+.damas-marquee-track-slow {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: damas-marquee-left 44s linear infinite;
+}
+
+.damas-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: damas-marquee-right 38s linear infinite;
+}
+
+.damas-marquee-group:hover .damas-marquee-track,
+.damas-marquee-group:hover .damas-marquee-track-slow,
+.damas-marquee-group:hover .damas-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .damas-marquee-track,
+  .damas-marquee-track-slow,
+  .damas-marquee-track-reverse {
+    animation: none;
+  }
+}
+
+/* Footer Damas logo square: emerges from bottom of footer and settles gracefully beside WhatsApp tag */
+@keyframes damas-logo-rise-in {
+  0% {
+    transform: translate3d(-14px, 260px, 0) rotate(-22deg) scale(0.42);
+    opacity: 0;
+  }
+  74% {
+    transform: translate3d(4px, -10px, 0) rotate(5deg) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes damas-logo-float {
+  0%, 100% {
+    transform: translate3d(0, -4px, 0) rotate(-3.5deg) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0) rotate(3.5deg) scale(1.04);
+  }
+}
+
+.damas-logo-rise {
+  will-change: transform, opacity;
+  animation: damas-logo-rise-in 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.damas-logo-float {
+  will-change: transform;
+  animation: damas-logo-float 3.6s ease-in-out infinite;
+  transition: transform 0.28s ease;
+}
+
+.damas-logo-float:hover {
+  animation-play-state: paused;
+  transform: scale(1.1) rotate(6deg);
+}
+
+/* Footer "SKATE NÔMADE" gentle continuous ocean-wave letter motion */
+@keyframes damas-wordmark-wave {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  30% {
+    transform: translate3d(0, -0.068em, 0);
+  }
+  65% {
+    transform: translate3d(0, 0.026em, 0);
+  }
+}
+
+.damas-wave-char {
+  display: inline-block;
+  will-change: transform;
+  animation: damas-wordmark-wave 3.4s ease-in-out infinite;
+}
+
+/* Hero floating tags: unmistakable weightless floating drift + subtle micro-tilt */
+@keyframes damas-hero-tag-float-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.4deg);
+  }
+  33% {
+    transform: translate3d(7px, -12px, 0) rotate(2deg);
+  }
+  66% {
+    transform: translate3d(-5px, 8px, 0) rotate(-0.8deg);
+  }
+}
+
+@keyframes damas-hero-tag-float-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(1.6deg);
+  }
+  40% {
+    transform: translate3d(-8px, -13px, 0) rotate(-1.8deg);
+  }
+  75% {
+    transform: translate3d(6px, 9px, 0) rotate(0.9deg);
+  }
+}
+
+@keyframes damas-hero-tag-float-3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.4deg);
+  }
+  35% {
+    transform: translate3d(7px, 10px, 0) rotate(1.8deg);
+  }
+  70% {
+    transform: translate3d(-6px, -12px, 0) rotate(-1.1deg);
+  }
+}
+
+@keyframes damas-hero-tag-pop {
+  0%, 68%, 100% {
+    transform: scale(1);
+  }
+  80% {
+    transform: scale(1.2);
+  }
+  90% {
+    transform: scale(0.94);
+  }
+}
+
+.damas-hero-tag-1 {
+  will-change: transform;
+  animation: damas-hero-tag-float-1 3.8s ease-in-out infinite;
+}
+
+.damas-hero-tag-2 {
+  will-change: transform;
+  animation: damas-hero-tag-float-2 3.4s ease-in-out 0.35s infinite;
+}
+
+.damas-hero-tag-3 {
+  will-change: transform;
+  animation: damas-hero-tag-float-3 4.2s ease-in-out 0.7s infinite;
+}
+
+.damas-hero-tag-1:hover,
+.damas-hero-tag-2:hover,
+.damas-hero-tag-3:hover {
+  animation-play-state: paused;
+}
+
+.damas-hero-check-pop {
+  will-change: transform;
+  animation: damas-hero-tag-pop 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .damas-wave-char,
+  .damas-logo-float,
+  .damas-logo-rise,
+  .damas-hero-tag-1,
+  .damas-hero-tag-2,
+  .damas-hero-tag-3,
+  .damas-hero-check-pop {
+    animation: none;
+  }
+}
+
+/* =========================================================================
+   SKATE NÔMADE — DESIGN TOKENS & ROAD MOTION KEYFRAMES
+   ========================================================================= */
+:root {
+  --sn-cream: #FBF5E6;
+  --sn-cream-deep: #F2E8CE;
+  --sn-graphite: #2F3E3D;
+  --sn-petrol: #1F393D;
+  --sn-blue: #357F9E;
+  --sn-blue-light: #4D9BBB;
+  --sn-pin-red: #D63B2F;
+  --sn-sign-yellow: #E8B84B;
+}
+
+@keyframes sn-road-dash-flow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sn-highway-strip {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 64px 0;
+  }
+}
+
+@keyframes sn-pin-ripple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+@keyframes sn-skate-idle-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes sn-dust-drift {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-18px, 6px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+.sn-route-dash {
+  animation: sn-road-dash-flow 1.8s linear infinite;
+}
+
+.sn-highway-divider {
+  height: 4px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--sn-sign-yellow) 0px,
+    var(--sn-sign-yellow) 28px,
+    transparent 28px,
+    transparent 64px
+  );
+  background-size: 64px 4px;
+  animation: sn-highway-strip 2.4s linear infinite;
+}
+
+.sn-pin-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sn-pin-ripple 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.sn-skate-bob {
+  animation: sn-skate-idle-bob 2.2s ease-in-out infinite;
+}
+
+.sn-dust-puff {
+  animation: sn-dust-drift 0.75s ease-out infinite;
+}
+
+.sn-road-grid-bg {
+  background-color: #FBF5E6;
+  background-image:
+    radial-gradient(rgba(31, 57, 61, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(53, 127, 158, 0.05) 0%, rgba(251, 245, 230, 0) 32%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+@keyframes sn-cloud-drift-a {
+  0% {
+    transform: translateX(-18%) translateY(0);
+  }
+  50% {
+    transform: translateX(12%) translateY(-4px);
+  }
+  100% {
+    transform: translateX(-18%) translateY(0);
+  }
+}
+
+@keyframes sn-cloud-drift-b {
+  0% {
+    transform: translateX(14%) translateY(2px);
+  }
+  50% {
+    transform: translateX(-16%) translateY(-3px);
+  }
+  100% {
+    transform: translateX(14%) translateY(2px);
+  }
+}
+
+@keyframes sn-sun-glow {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sn-wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sn-cloud-a {
+  animation: sn-cloud-drift-a 34s ease-in-out infinite;
+}
+
+.sn-cloud-b {
+  animation: sn-cloud-drift-b 46s ease-in-out infinite;
+}
+
+.sn-sun-glow {
+  animation: sn-sun-glow 7s ease-in-out infinite;
+}
+
+.sn-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sn-wheel-spin 0.42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-route-dash,
+  .sn-highway-divider,
+  .sn-pin-ripple,
+  .sn-skate-bob,
+  .sn-dust-puff,
+  .sn-cloud-a,
+  .sn-cloud-b,
+  .sn-sun-glow,
+  .sn-wheel-spin {
+    animation: none;
+  }
+}
+

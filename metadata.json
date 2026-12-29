@@ -1,0 +1,8 @@
+{
+  "name": "Remix Skate Nômade1",
+  "description": "Skate Nômade — Comunidade e Vitrine de Marcas",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
