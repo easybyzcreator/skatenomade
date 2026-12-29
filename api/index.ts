@@ -4790,6 +4790,53 @@ export function createApiApp(): Express {
       if (questions.length === 0) {
         questions = DEFAULT_DIARY_QUESTIONS.map((q) => ({ ...q }));
       }
+    } else {
+      // Refresh exact untouched legacy lodging-only (Exemplo) cards into diverse categories
+      const LEGACY_LODGING_NAMES = new Set([
+        'Refúgio da Serra Chapada (Exemplo)',
+        'Casa Brisa do Mar (Exemplo)',
+        'Pousada Rota do Litoral (Exemplo)',
+        'Refúgio Fin del Mundo (Exemplo)',
+      ]);
+      const hasLegacyExamples = destinations.some(
+        (stop) =>
+          Array.isArray(stop.lodgings) &&
+          stop.lodgings.some((l: any) => l?.name && LEGACY_LODGING_NAMES.has(String(l.name)))
+      );
+      if (hasLegacyExamples) {
+        const { DEFAULT_DIARY_DESTINATIONS } = await import('../src/utils/diaryDefaults.ts');
+        const defaultByStopId = new Map(DEFAULT_DIARY_DESTINATIONS.map((s) => [s.id, s]));
+        const updates: Promise<any>[] = [];
+        destinations = destinations.map((stop) => {
+          const defStop = defaultByStopId.get(stop.id);
+          if (!defStop || !Array.isArray(stop.lodgings) || !defStop.lodgings?.length) return stop;
+          let changed = false;
+          const nextLodgings = stop.lodgings.map((l: any) => {
+            if (l?.name && LEGACY_LODGING_NAMES.has(String(l.name))) {
+              const replacement = defStop.lodgings.find((dl) => dl.id === l.id);
+              if (replacement) {
+                changed = true;
+                return { ...replacement };
+              }
+            }
+            return l;
+          });
+          if (!changed) return stop;
+          const updatedStop = { ...stop, lodgings: nextLodgings, updatedAt: Date.now() };
+          updates.push(
+            setDoc(
+              doc(db, 'eventos_interesses', stop.id),
+              stripUndefined({ ...updatedStop, kind: 'diary_stop' })
+            )
+          );
+          return updatedStop;
+        });
+        if (updates.length > 0) {
+          await Promise.all(updates).catch(() => {
+            // Non-blocking: in-memory destinations are already refreshed for this response
+          });
+        }
+      }
     }
 
     destinations.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));

@@ -567,6 +567,7 @@ export interface DiaryLodging {
   instagram?: string;
   website?: string;
   featuredSponsor?: boolean;
+  isPlaceholder?: boolean;
 }
 
 export interface DiaryDestination {

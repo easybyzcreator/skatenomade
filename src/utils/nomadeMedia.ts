@@ -16,6 +16,7 @@ export const NOMADE_MEDIA = {
   ebook2Url:
     'https://pay.kiwify.com.br/vTvDc4r?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafGJ-FfZ-bcANKRoaSgNK5xmDT-FHR4HqivbZK_ku9y0_h2YSVRpIQvr0cpYQ_aem_YHHEko4Ht3q1D4yK5XW81w&utm_id=97760_v0_s00_e0_tv3',
   instagramUrl: 'https://www.instagram.com/skate.nomade/',
+  tiktokUrl: 'https://www.tiktok.com/@skate.nomade',
   youtubeUrl: 'https://www.youtube.com/@skatenomade',
   driveVideoId: '12GpJfmyIq6DLiObE1nWggDBLD2726zvd',
   driveVideoPreview:

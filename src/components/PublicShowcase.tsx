@@ -38,6 +38,7 @@ import { NomadeLodgingModal } from './NomadeLodgingModal';
 import { NomadeSponsorsStrip } from './NomadeSponsorsStrip';
 import { PreRegisterModal } from './PreRegisterModal';
 import { PwaInstallBanner } from './PwaInstallBanner';
+import { TikTokIcon } from './TikTokIcon';
 
 interface PublicShowcaseProps {
   settings: CommunitySettings;
@@ -214,12 +215,14 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
           <div className="rounded-3xl bg-white/95 border border-[#1F393D]/14 shadow-[0_18px_48px_rgba(31,57,61,0.08)] overflow-hidden divide-y divide-[#1F393D]/10">
             {/* Linha 1: Foto 1 (esquerda) + Primeira parte do texto (direita) */}
             <div className="grid lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-5 bg-[#142326] relative min-h-[290px] sm:min-h-[340px] overflow-hidden">
-                <img
-                  src={NOMADE_MEDIA.rogiUshuaia}
-                  alt="Rogi em Ushuaia — Skate Nômade"
-                  className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
-                />
+              <div className="lg:col-span-5 p-4 pb-0 sm:p-6 sm:pb-0 lg:p-6 lg:pr-0 flex">
+                <div className="w-full relative min-h-[290px] sm:min-h-[340px] rounded-2xl overflow-hidden bg-[#142326] shadow-sm">
+                  <img
+                    src={NOMADE_MEDIA.rogiUshuaia}
+                    alt="Rogi em Ushuaia — Skate Nômade"
+                    className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+                  />
+                </div>
               </div>
 
               <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center gap-4 text-[#2F3E3D]">
@@ -309,12 +312,14 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 order-1 lg:order-2 bg-[#142326] relative min-h-[290px] sm:min-h-[360px] overflow-hidden">
-                <img
-                  src={NOMADE_MEDIA.rogiEstrada}
-                  alt="Rogi na estrada com o Skate Nômade"
-                  className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
-                />
+              <div className="lg:col-span-5 order-1 lg:order-2 p-4 pb-0 sm:p-6 sm:pb-0 lg:p-6 lg:pl-0 flex">
+                <div className="w-full relative min-h-[290px] sm:min-h-[360px] rounded-2xl overflow-hidden bg-[#142326] shadow-sm">
+                  <img
+                    src={NOMADE_MEDIA.rogiEstrada}
+                    alt="Rogi na estrada com o Skate Nômade"
+                    className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -787,7 +792,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
                 Hospedagens & Parceiros da Estrada
               </h2>
               <p className="text-sm text-[#2F3E3D]/80 mt-1 max-w-xl">
-                Pousadas, hostels, campings e apoios locais que fazem parte do nosso caminho. Reserve direto com o local — sem intermediários.
+                Restaurantes, açaí, pizzarias, pousadas, hostels e apoios locais que fazem parte do nosso caminho. Fale direto com o local — sem intermediários.
               </p>
             </div>
 
@@ -796,7 +801,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
               onClick={() => setPartnerModalOpen(true)}
               className="px-4 py-2.5 rounded-xl border border-[#1F393D]/25 text-[#1F393D] text-xs font-bold hover:bg-[#1F393D]/8 transition-colors cursor-pointer whitespace-nowrap self-start md:self-auto"
             >
-              + Anunciar minha pousada
+              + Anunciar meu espaço
             </button>
           </div>
 
@@ -824,7 +829,7 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar pousada ou cidade..."
+                placeholder="Buscar local, tipo ou cidade..."
                 className="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-[#1F393D]/18 text-xs text-[#1F393D]"
               />
             </div>
@@ -842,50 +847,86 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
             </div>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {publicLodgings.map(({ lodging, destination }) => (
-                <button
-                  key={`${destination.id}-${lodging.id}`}
-                  type="button"
-                  onClick={() =>
-                    setSelectedLodging({ lodging, destinationTitle: destination.title })
-                  }
-                  className="text-left rounded-3xl overflow-hidden bg-white border border-[#1F393D]/14 hover:border-[#357F9E] shadow-xs hover:shadow-lg transition-all flex flex-col cursor-pointer"
-                >
-                  <div className="relative h-48 bg-[#1F393D] overflow-hidden">
-                    {lodging.image ? (
-                      <img
-                        src={lodging.image}
-                        alt={lodging.name}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[#FBF5E6]/60">
-                        <Home className="w-8 h-8" />
+              {publicLodgings.map(({ lodging, destination }) => {
+                const isBrandPlaceholder =
+                  Boolean(lodging.isPlaceholder) ||
+                  lodging.name.toLowerCase().includes('sua marca');
+
+                if (isBrandPlaceholder) {
+                  return (
+                    <button
+                      key={`${destination.id}-${lodging.id}`}
+                      type="button"
+                      onClick={() => setPartnerModalOpen(true)}
+                      className="text-center rounded-3xl overflow-hidden bg-white/85 hover:bg-white border-2 border-dashed border-[#1F393D]/28 hover:border-[#357F9E] shadow-xs hover:shadow-lg transition-all flex flex-col items-center justify-center p-8 min-h-[340px] gap-3 cursor-pointer group"
+                    >
+                      <div className="w-14 h-14 rounded-2xl bg-[#E8B84B]/20 text-[#1F393D] flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <MapPin className="w-6 h-6 text-[#357F9E]" />
                       </div>
-                    )}
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col">
-                    <p className="text-[11px] font-medium text-[#357F9E]">
-                      {destination.city} · {destination.country}
-                      {lodging.stayedHere ? ' · Ficamos aqui' : ''}
-                    </p>
-                    <h3 className="text-lg font-bold text-[#1F393D] mt-1">{lodging.name}</h3>
-                    <p className="text-xs text-[#2F3E3D]/80 mt-1.5 line-clamp-2 flex-1">
-                      {lodging.shortDescription}
-                    </p>
-                    {lodging.subscriberPerk && (
-                      <p className="mt-3 text-[11px] font-semibold text-[#1F393D] inline-flex items-center gap-1">
-                        <Tag className="w-3 h-3 text-[#357F9E]" />
-                        {lodging.subscriberPerk}
+                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#357F9E]">
+                        Espaço aberto na rota
                       </p>
-                    )}
-                    <span className="mt-3 text-xs font-bold text-[#357F9E]">
-                      Ver fotos e contato →
-                    </span>
-                  </div>
-                </button>
-              ))}
+                      <h3 className="text-xl font-bold text-[#1F393D] font-playfair leading-snug">
+                        {lodging.name || 'Sua marca pode estar aqui'}
+                      </h3>
+                      <p className="text-xs text-[#2F3E3D]/78 leading-relaxed max-w-[260px]">
+                        {lodging.shortDescription ||
+                          'Restaurante, açaí, pizzaria, hospedagem ou comércio local? Destaque seu negócio na estrada do Skate Nômade.'}
+                      </p>
+                      <span className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1F393D] group-hover:bg-[#357F9E] text-[#FBF5E6] text-xs font-bold transition-colors">
+                        Quero anunciar aqui
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </button>
+                  );
+                }
+
+                return (
+                  <button
+                    key={`${destination.id}-${lodging.id}`}
+                    type="button"
+                    onClick={() =>
+                      setSelectedLodging({ lodging, destinationTitle: destination.title })
+                    }
+                    className="text-left rounded-3xl overflow-hidden bg-white border border-[#1F393D]/14 hover:border-[#357F9E] shadow-xs hover:shadow-lg transition-all flex flex-col cursor-pointer"
+                  >
+                    <div className="relative h-48 bg-[#1F393D] overflow-hidden">
+                      {lodging.image ? (
+                        <img
+                          src={lodging.image}
+                          alt={lodging.name}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-[#FBF5E6]/60">
+                          <Home className="w-8 h-8" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="p-5 flex-1 flex flex-col">
+                      <p className="text-[11px] font-medium text-[#357F9E]">
+                        {destination.city} · {destination.country}
+                        {lodging.type ? ` · ${lodging.type}` : ''}
+                        {lodging.stayedHere ? ' · Ficamos aqui' : ''}
+                      </p>
+                      <h3 className="text-lg font-bold text-[#1F393D] mt-1">{lodging.name}</h3>
+                      <p className="text-xs text-[#2F3E3D]/80 mt-1.5 line-clamp-2 flex-1">
+                        {lodging.shortDescription}
+                      </p>
+                      {lodging.subscriberPerk && (
+                        <p className="mt-3 text-[11px] font-semibold text-[#1F393D] inline-flex items-center gap-1">
+                          <Tag className="w-3 h-3 text-[#357F9E]" />
+                          {lodging.subscriberPerk}
+                        </p>
+                      )}
+                      <span className="mt-3 text-xs font-bold text-[#357F9E]">
+                        Ver fotos e contato →
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           )}
         </section>
@@ -923,6 +964,15 @@ export const PublicShowcase: React.FC<PublicShowcaseProps> = ({
             >
               <Instagram className="w-4 h-4 text-[#F2C94C]" />
               Instagram
+            </a>
+            <a
+              href={NOMADE_MEDIA.tiktokUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#FBF5E6] text-xs font-bold transition-colors"
+            >
+              <TikTokIcon className="w-4 h-4 text-[#8ECAE2]" />
+              TikTok
             </a>
             <a
               href={NOMADE_MEDIA.youtubeUrl}

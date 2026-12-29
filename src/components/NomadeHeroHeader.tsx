@@ -13,12 +13,12 @@ export const NomadeHeroHeader: React.FC<NomadeHeroHeaderProps> = ({
   activeRoute = 'vitrine',
 }) => {
   return (
-    <section className="relative w-full min-h-[580px] sm:min-h-[650px] lg:min-h-[710px] flex flex-col justify-center overflow-hidden bg-[#0E1A1D]">
-      {/* Mobile/Tablet Rogi Photo */}
+    <section className="relative w-full min-h-[670px] sm:min-h-[700px] lg:min-h-[710px] flex flex-col justify-end lg:justify-center overflow-hidden bg-[#0E1A1D]">
+      {/* Mobile/Tablet Rogi Photo framed in the upper zone above the copy */}
       <img
         src={NOMADE_MEDIA.rogiHero}
         alt="Rogi do Skate Nômade na estrada com seu longboard"
-        className="lg:hidden absolute inset-0 w-full h-full object-cover object-[48%_22%] pointer-events-none select-none"
+        className="lg:hidden absolute inset-x-0 top-0 h-[440px] sm:h-[490px] w-full object-cover object-[48%_16%] brightness-[1.06] pointer-events-none select-none"
       />
 
       {/* Desktop Uncropped Rogi Photo shifted right so he appears full head-to-toe clear of text */}
@@ -34,10 +34,20 @@ export const NomadeHeroHeader: React.FC<NomadeHeroHeaderProps> = ({
         className="hidden lg:block absolute top-0 right-[-7%] xl:right-[-4%] 2xl:right-0 h-full w-auto max-w-none pointer-events-none select-none"
       />
 
-      {/* Smoky Left-Side Gradient Overlay */}
+      {/* Mobile Vertical Fume below Rogi's face so text sits on clean dark base */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
+        className="lg:hidden absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(14,26,29,0.22) 0%, rgba(14,26,29,0.02) 20%, rgba(14,26,29,0.04) 40%, rgba(14,26,29,0.82) 56%, rgba(14,26,29,0.98) 66%, #0E1A1D 100%)',
+        }}
+      />
+
+      {/* Desktop Smoky Left-Side Gradient Overlay */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block absolute inset-0 pointer-events-none"
         style={{
           background:
             'linear-gradient(90deg, rgba(14,26,29,0.94) 0%, rgba(14,26,29,0.84) 30%, rgba(14,26,29,0.42) 52%, rgba(14,26,29,0.08) 76%, rgba(14,26,29,0.16) 100%)',
@@ -47,10 +57,10 @@ export const NomadeHeroHeader: React.FC<NomadeHeroHeaderProps> = ({
       {/* Subtle Top Smoke behind Transparent Menu */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-32 pointer-events-none"
+        className="absolute inset-x-0 top-0 h-28 sm:h-32 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(10,18,21,0.72) 0%, rgba(10,18,21,0.32) 60%, rgba(10,18,21,0) 100%)',
+            'linear-gradient(180deg, rgba(10,18,21,0.68) 0%, rgba(10,18,21,0.26) 60%, rgba(10,18,21,0) 100%)',
         }}
       />
 
@@ -130,10 +140,10 @@ export const NomadeHeroHeader: React.FC<NomadeHeroHeaderProps> = ({
         <div className="sn-highway-divider bg-transparent opacity-95" aria-hidden="true" />
       </header>
 
-      {/* Left-Aligned Hero Copy & CTAs */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-28 pb-28 sm:pt-32 sm:pb-36">
-        <div className="max-w-md lg:max-w-[495px] space-y-4">
-          <div className="flex flex-wrap items-center gap-3">
+      {/* Left-Aligned Hero Copy & CTAs (lowered on mobile so Rogi's face is unobstructed) */}
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-[310px] pb-20 sm:pt-[345px] sm:pb-24 lg:pt-32 lg:pb-36">
+        <div className="max-w-md lg:max-w-[495px] space-y-3.5 sm:space-y-4">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <div className="px-2.5 py-1 rounded-lg bg-[#E8B84B] text-[#1F393D] border-2 border-[#1F393D] font-mono text-[11px] font-extrabold tabular-nums shadow-sm">
               BR · UY · AR · CL
             </div>
@@ -142,15 +152,15 @@ export const NomadeHeroHeader: React.FC<NomadeHeroHeaderProps> = ({
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-[42px] lg:text-[46px] font-bold text-[#FBF5E6] leading-[1.08] font-playfair [text-wrap:balance] drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)]">
+          <h1 className="text-[28px] sm:text-[38px] lg:text-[46px] font-bold text-[#FBF5E6] leading-[1.1] lg:leading-[1.08] font-playfair [text-wrap:balance] drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)]">
             Acompanhe o Skate Nômade na estrada e viva cada trecho com a gente.
           </h1>
 
-          <p className="text-sm sm:text-base text-[#FBF5E6]/90 leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
+          <p className="text-[13px] sm:text-base text-[#FBF5E6]/90 leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
             Assine o diário do Skate Nômade para acompanhar de perto as nossas viagens e acessar dicas de lugares e hospedagens que valem a parada.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1.5 sm:pt-2">
             <button
               type="button"
               onClick={() => onNavigate('querofazerparte')}
@@ -172,7 +182,7 @@ export const NomadeHeroHeader: React.FC<NomadeHeroHeaderProps> = ({
       {/* Seamless Bottom Fog Dissolve into Pure White Editorial Map */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-24 sm:h-32 pointer-events-none z-20"
+        className="absolute inset-x-0 bottom-0 h-16 sm:h-24 lg:h-32 pointer-events-none z-20"
         style={{
           background:
             'linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.24) 38%, rgba(255,255,255,0.72) 74%, #FFFFFF 100%)',

@@ -60,6 +60,9 @@ export const IMG_FLORIPA = '/src/assets/images/diary_florianopolis_coast_1798221
 export const IMG_CHAPADA = '/src/assets/images/diary_chapada_trail_1798221740455.jpg';
 export const IMG_HOSTEL = '/src/assets/images/lodging_mountain_hostel_1798221739850.jpg';
 export const IMG_POUSADA = '/src/assets/images/lodging_beach_pousada_1798221739623.jpg';
+export const IMG_RESTAURANTE = '/src/assets/images/partner_restaurante_chapada_1798572543612.jpg';
+export const IMG_ACAI = '/src/assets/images/partner_acai_orla_1798572543772.jpg';
+export const IMG_PIZZARIA = '/src/assets/images/partner_pizzaria_praia_1798572543092.jpg';
 
 const NOW = Date.now();
 
@@ -107,13 +110,13 @@ export const DEFAULT_DIARY_DESTINATIONS: DiaryDestination[] = [
     lodgings: [
       {
         id: 'lod_chapada_1',
-        name: 'Refúgio da Serra Chapada (Exemplo)',
-        type: 'Hostel & Camping',
-        stayedHere: true,
-        image: IMG_HOSTEL,
-        shortDescription: 'Espaço acolhedor com cozinha compartilhada, área de camping e vista para os morros.',
+        name: 'Restaurante Sabor da Chapada (Exemplo)',
+        type: 'Restaurante',
+        stayedHere: false,
+        image: IMG_RESTAURANTE,
+        shortDescription: 'Comida caseira regional, varanda acolhedora e vista para as serras da Chapada.',
         fullDescription:
-          'Este é um espaço demonstrativo para hospedagens parceiras da rota Skate Nômade. Você pode editar no Painel Admin com nome, fotos reais, WhatsApp, Instagram e desconto exclusivo para assinantes.',
+          'Este é um espaço demonstrativo para restaurantes e lanchonetes parceiras da rota Skate Nômade. Você pode editar no Painel Admin com nome, fotos reais, WhatsApp, Instagram e desconto exclusivo para assinantes.',
         address: 'Lençóis, BA · Centro Histórico',
         priceRange: 'Espaço parceiro · Editável no Admin',
         subscriberPerk: 'Condição especial para assinantes do Diário',
@@ -171,13 +174,13 @@ export const DEFAULT_DIARY_DESTINATIONS: DiaryDestination[] = [
     lodgings: [
       {
         id: 'lod_rj_1',
-        name: 'Casa Brisa do Mar (Exemplo)',
-        type: 'Pousada',
-        stayedHere: true,
-        image: IMG_POUSADA,
-        shortDescription: 'Varanda arborizada, redes e clima leve a poucos minutos da ciclovia.',
+        name: 'Açaí da Orla Carioca (Exemplo)',
+        type: 'Açaí & Lanchonete',
+        stayedHere: false,
+        image: IMG_ACAI,
+        shortDescription: 'Tigelas de açaí gelado, frutas frescas e energia leve pertinho da ciclovia.',
         fullDescription:
-          'Modelo de card de hospedagem parceira. Ideal para pousadas, hostels e restaurantes que recebem o Skate Nômade e querem atrair viajantes durante o ano inteiro.',
+          'Modelo de card para açaiterias, cafés e lanchonetes parceiras. Ideal para comércios locais que recebem o Skate Nômade e querem atrair viajantes durante o ano inteiro.',
         address: 'Rio de Janeiro, RJ · Zona Sul',
         priceRange: 'Espaço parceiro · Editável no Admin',
         subscriberPerk: 'Cupom de desconto configurável no Admin',
@@ -226,16 +229,16 @@ export const DEFAULT_DIARY_DESTINATIONS: DiaryDestination[] = [
     lodgings: [
       {
         id: 'lod_gj_1',
-        name: 'Pousada Rota do Litoral (Exemplo)',
-        type: 'Pousada',
-        stayedHere: true,
-        image: IMG_POUSADA,
-        shortDescription: 'Clima tranquilo perto da praia, café da manhã simples e espaço para guardar skate/bike.',
+        name: 'Pizzaria Forno da Praia (Exemplo)',
+        type: 'Pizzaria',
+        stayedHere: false,
+        image: IMG_PIZZARIA,
+        shortDescription: 'Pizzas artesanais no forno a lenha e clima descontraído depois do rolê na orla.',
         fullDescription:
-          'Espaço pronto para divulgação de pousadas parceiras da rota paulista. Clique em contato para reservar direto com o anfitrião sem intermediários.',
+          'Espaço pronto para divulgação de pizzarias, bares e restaurantes parceiros da rota paulista. Clique em contato para falar direto com o local sem intermediários.',
         address: 'Guarujá, SP',
         priceRange: 'Espaço parceiro · Editável no Admin',
-        subscriberPerk: 'Check-in facilitado para comunidade',
+        subscriberPerk: 'Benefício especial para comunidade',
         whatsapp: '',
         instagram: 'https://instagram.com/skate.nomade',
       },
@@ -558,19 +561,20 @@ export const DEFAULT_DIARY_DESTINATIONS: DiaryDestination[] = [
     lodgings: [
       {
         id: 'lod_ushuaia_1',
-        name: 'Refúgio Fin del Mundo (Exemplo)',
-        type: 'Hostel & Guesthouse',
-        stayedHere: true,
-        image: IMG_HOSTEL,
-        shortDescription: 'Espaço quente, acolhedor e com ótima localização para descansar depois da Ruta 3.',
+        name: 'Sua marca pode estar aqui',
+        type: 'Espaço Parceiro',
+        stayedHere: false,
+        image: '',
+        shortDescription: 'Hospedagem, restaurante, açaí, pizzaria ou apoio local na rota do Skate Nômade.',
         fullDescription:
-          'Card demonstrativo pronto para receber parceiros oficiais em Ushuaia. Clique no Admin para inserir fotos reais, endereço, WhatsApp e desconto exclusivo para assinantes.',
-        address: 'Ushuaia, Tierra del Fuego · Argentina',
-        priceRange: 'Espaço parceiro · Editável no Admin',
-        subscriberPerk: 'Desconto especial para comunidade Skate Nômade',
+          'Destaque o seu negócio no Guia Aberto e no Diário Skate Nômade! Insira fotos reais, endereço, WhatsApp, Instagram e condições especiais para viajantes.',
+        address: 'Qualquer cidade da rota · BR · UY · AR · CL',
+        priceRange: 'Anúncio aberto · Sem intermediários',
+        subscriberPerk: 'Divulgação direta para viajantes e seguidores',
         whatsapp: '',
         instagram: 'https://instagram.com/skate.nomade',
-        featuredSponsor: true,
+        featuredSponsor: false,
+        isPlaceholder: true,
       },
     ],
     youtubeUrl: 'https://www.youtube.com/@skatenomade',

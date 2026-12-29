@@ -83,10 +83,38 @@ function clampView(v: ViewState): ViewState {
   };
 }
 
-function mapPctToViewportPct(mx: number, my: number, view: ViewState): { vx: number; vy: number } {
+interface SvgViewBox {
+  vbX: number;
+  vbY: number;
+  vbW: number;
+  vbH: number;
+}
+
+function computeSvgViewBox(view: ViewState, containerAspect: number): SvgViewBox {
+  const safeAspect = clamp(containerAspect || MAP_ASPECT, 0.7, 4.5);
+  let vbW: number;
+  let vbH: number;
+  if (safeAspect >= MAP_ASPECT) {
+    vbH = VB_H / view.scale;
+    vbW = vbH * safeAspect;
+  } else {
+    // Keep true 1:1 geographic proportions on narrow/mobile screens (zero vertical stretch!)
+    vbH = VB_H / view.scale;
+    vbW = vbH * safeAspect;
+  }
+  const vbX = (view.cx / 100) * VB_W - vbW / 2;
+  const vbY = (view.cy / 100) * VB_H - vbH / 2;
+  return { vbX, vbY, vbW, vbH };
+}
+
+function mapPctToViewportPct(
+  mx: number,
+  my: number,
+  vb: SvgViewBox
+): { vx: number; vy: number } {
   return {
-    vx: (mx - view.cx) * view.scale + 50,
-    vy: (my - view.cy) * view.scale + 50,
+    vx: (((mx / 100) * VB_W - vb.vbX) / vb.vbW) * 100,
+    vy: (((my / 100) * VB_H - vb.vbY) / vb.vbH) * 100,
   };
 }
 
@@ -265,6 +293,23 @@ export const NomadeVideoMap: React.FC<NomadeVideoMapProps> = ({
   }));
 
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const [containerAspect, setContainerAspect] = useState<number>(MAP_ASPECT);
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const updateAspect = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 10 && rect.height > 10) {
+        setContainerAspect(rect.width / rect.height);
+      }
+    };
+    updateAspect();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(updateAspect);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const dragRef = useRef<{ active: boolean; x: number; y: number; cx: number; cy: number }>({
     active: false,
     x: 0,
@@ -614,12 +659,14 @@ export const NomadeVideoMap: React.FC<NomadeVideoMapProps> = ({
 
     if (dragRef.current.active) {
       markInteraction();
-      const dxPct = ((e.clientX - dragRef.current.x) / Math.max(1, rect.width)) * 100;
-      const dyPct = ((e.clientY - dragRef.current.y) / Math.max(1, rect.height)) * 100;
+      const aspect = rect.width / Math.max(1, rect.height);
+      const vb = computeSvgViewBox(curViewRef.current, aspect);
+      const dxMapPct = ((e.clientX - dragRef.current.x) / Math.max(1, rect.width)) * (vb.vbW / VB_W) * 100;
+      const dyMapPct = ((e.clientY - dragRef.current.y) / Math.max(1, rect.height)) * (vb.vbH / VB_H) * 100;
       const next = clampView({
         scale: curViewRef.current.scale,
-        cx: dragRef.current.cx - dxPct / curViewRef.current.scale,
-        cy: dragRef.current.cy - dyPct / curViewRef.current.scale,
+        cx: dragRef.current.cx - dxMapPct,
+        cy: dragRef.current.cy - dyMapPct,
       });
       curViewRef.current = next;
       goalViewRef.current = next;
@@ -646,14 +693,12 @@ export const NomadeVideoMap: React.FC<NomadeVideoMapProps> = ({
     frame.dist
   );
 
-  const skateVp = mapPctToViewportPct(frame.pose.x, frame.pose.y, view);
-  const skateVisible = skateVp.vx > -6 && skateVp.vx < 106 && skateVp.vy > -6 && skateVp.vy < 106;
+  // Compute exact SVG viewBox matching the container aspect ratio so continents NEVER stretch on mobile!
+  const activeVb = computeSvgViewBox(view, containerAspect);
+  const { vbX, vbY, vbW, vbH } = activeVb;
 
-  // Compute exact SVG viewBox for razor-sharp infinite vector zoom!
-  const vbW = VB_W / view.scale;
-  const vbH = VB_H / view.scale;
-  const vbX = (view.cx / 100) * VB_W - vbW / 2;
-  const vbY = (view.cy / 100) * VB_H - vbH / 2;
+  const skateVp = mapPctToViewportPct(frame.pose.x, frame.pose.y, activeVb);
+  const skateVisible = skateVp.vx > -6 && skateVp.vx < 106 && skateVp.vy > -6 && skateVp.vy < 106;
 
   return (
     <>
@@ -677,17 +722,12 @@ export const NomadeVideoMap: React.FC<NomadeVideoMapProps> = ({
             handlePointerUp();
             parallaxGoalRef.current = { x: 0, y: 0 };
           }}
-          style={{
-            aspectRatio: embedded
-              ? '16 / 9'
-              : compact
-              ? '2.24 / 1'
-              : `${MAP_ASPECT.toFixed(4)} / 1`,
-          }}
           className={`relative w-full overflow-hidden select-none bg-white ${
             embedded
-              ? 'min-h-[215px] max-h-[280px]'
-              : 'min-h-[280px] sm:min-h-[380px] max-h-[580px]'
+              ? 'h-[235px] sm:h-[265px]'
+              : compact
+                ? 'h-[245px] sm:h-auto sm:aspect-[2.24/1] sm:min-h-[340px] max-h-[540px]'
+                : 'h-[275px] sm:h-auto sm:aspect-[2.405/1] sm:min-h-[380px] max-h-[580px]'
           } ${
             view.scale > 1.02
               ? isDragging
@@ -696,10 +736,10 @@ export const NomadeVideoMap: React.FC<NomadeVideoMapProps> = ({
               : 'cursor-default'
           }`}
         >
-          {/* Crisp Infinite-Resolution Vector World Map SVG (ZERO old static image!) */}
+          {/* Crisp Infinite-Resolution Vector World Map SVG (true 1:1 proportions at every screen size!) */}
           <svg
             viewBox={`${vbX.toFixed(2)} ${vbY.toFixed(2)} ${vbW.toFixed(2)} ${vbH.toFixed(2)}`}
-            preserveAspectRatio="none"
+            preserveAspectRatio="xMidYMid meet"
             aria-label="Mapa vetorial editorial animado — Skate Nômade"
             className="absolute inset-0 w-full h-full block pointer-events-none select-none"
           >
@@ -832,7 +872,7 @@ export const NomadeVideoMap: React.FC<NomadeVideoMapProps> = ({
           {/* === 100% UNBLOCKED INTERACTIVE YELLOW + BLACK PINS === */}
           <div className="absolute inset-0 z-20 pointer-events-none overflow-hidden">
             {route.stopsXY.map(({ stop: dest, x: mx, y: my }, idx) => {
-              const vp = mapPctToViewportPct(mx, my, view);
+              const vp = mapPctToViewportPct(mx, my, activeVb);
               if (vp.vx < -4 || vp.vx > 104 || vp.vy < -4 || vp.vy > 107) return null;
 
               const isSelected = resolvedSelectedId === dest.id;
@@ -889,7 +929,7 @@ export const NomadeVideoMap: React.FC<NomadeVideoMapProps> = ({
                             : 'bg-white/96 text-[#1B201F] border-[#1B201F]/35'
                       }`}
                     >
-                      {isCurrent && !isHovered ? `AGORA · ${dest.city}` : dest.city}
+                      {dest.city}
                     </span>
                   )}
 

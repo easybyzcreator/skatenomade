@@ -25,6 +25,7 @@ import { NOMADE_MEDIA } from '../utils/nomadeMedia';
 import { sanitizeExternalUrl } from '../utils/brDate';
 import { NomadeVideoMap } from './NomadeVideoMap';
 import { PreRegisterModal } from './PreRegisterModal';
+import { TikTokIcon } from './TikTokIcon';
 import Footer from './Footer';
 
 interface BioLinksPageProps {
@@ -94,18 +95,18 @@ export const BioLinksPage: React.FC<BioLinksPageProps> = ({
       <main className="w-full max-w-[500px] space-y-5">
         {/* Compact Bio Profile Header Card with Rogi Photo & Fume */}
         <header className="relative rounded-3xl overflow-hidden bg-[#0E1A1D] text-[#FBF5E6] shadow-[0_20px_50px_rgba(14,26,29,0.22)] border border-[#1F393D]">
-          <div className="relative h-[230px] sm:h-[250px] w-full overflow-hidden">
+          <div className="relative h-[245px] sm:h-[268px] w-full overflow-hidden">
             <img
               src={NOMADE_MEDIA.rogiHero}
               alt="Rogi — Skate Nômade"
-              className="w-full h-full object-cover object-[76%_24%]"
+              className="w-full h-full object-cover object-[64%_22%] brightness-[1.08] contrast-[1.04]"
             />
-            {/* Soft dark fume overlay on left & bottom so Rogi's face stays crisp */}
+            {/* Soft fume concentrated on the left & bottom edge so Rogi's face stays bright and clear */}
             <div
-              className="absolute inset-0"
+              className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  'linear-gradient(90deg, rgba(14,26,29,0.88) 0%, rgba(14,26,29,0.52) 48%, rgba(14,26,29,0.12) 100%), linear-gradient(180deg, rgba(14,26,29,0.18) 0%, rgba(14,26,29,0.08) 52%, rgba(14,26,29,0.86) 100%)',
+                  'linear-gradient(90deg, rgba(14,26,29,0.78) 0%, rgba(14,26,29,0.34) 24%, rgba(14,26,29,0.03) 44%, rgba(14,26,29,0) 100%), linear-gradient(180deg, rgba(14,26,29,0.08) 0%, rgba(14,26,29,0) 62%, rgba(14,26,29,0.58) 100%)',
               }}
               aria-hidden="true"
             />
@@ -113,9 +114,9 @@ export const BioLinksPage: React.FC<BioLinksPageProps> = ({
               <img
                 src={NOMADE_MEDIA.whiteLogo}
                 alt="Skate Nômade"
-                className="h-11 w-auto object-contain brightness-0 invert drop-shadow-[0_4px_14px_rgba(0,0,0,0.55)]"
+                className="h-11 w-auto object-contain brightness-0 invert drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)]"
               />
-              <div className="space-y-0.5">
+              <div className="space-y-0.5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.78)]">
                 <h1 className="text-xl sm:text-2xl font-bold !text-[#FBF5E6] font-playfair leading-tight">
                   Skate Nômade
                 </h1>
@@ -143,6 +144,15 @@ export const BioLinksPage: React.FC<BioLinksPageProps> = ({
                 <Instagram className="w-4 h-4" />
               </a>
               <a
+                href={NOMADE_MEDIA.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok Skate Nômade"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/18 flex items-center justify-center text-[#FBF5E6] transition-colors"
+              >
+                <TikTokIcon className="w-4 h-4" />
+              </a>
+              <a
                 href={NOMADE_MEDIA.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -163,63 +173,7 @@ export const BioLinksPage: React.FC<BioLinksPageProps> = ({
           </div>
         </header>
 
-        {/* Primary Stacked Link-in-Bio Buttons */}
-        <section aria-label="Links principais" className="space-y-2.5">
-          <a
-            href={NOMADE_MEDIA.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full rounded-2xl bg-white border border-[#1F393D]/15 hover:border-[#357F9E] px-4 py-3.5 flex items-center justify-between gap-3 shadow-xs transition-all group"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#1F393D] text-[#F2C94C] flex items-center justify-center shrink-0">
-                <Instagram className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-[#1F393D] truncate">Instagram Oficial</p>
-                <p className="text-[11px] text-[#2F3E3D]/65 truncate">@skate.nomade</p>
-              </div>
-            </div>
-            <ArrowRight className="w-4 h-4 text-[#1F393D]/70 group-hover:translate-x-0.5 transition-transform shrink-0" />
-          </a>
-
-          <a
-            href={NOMADE_MEDIA.youtubeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full rounded-2xl bg-white border border-[#1F393D]/15 hover:border-[#D63B2F] px-4 py-3.5 flex items-center justify-between gap-3 shadow-xs transition-all group"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#D63B2F] text-white flex items-center justify-center shrink-0">
-                <Youtube className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-[#1F393D] truncate">Canal no YouTube</p>
-                <p className="text-[11px] text-[#2F3E3D]/65 truncate">@skatenomade</p>
-              </div>
-            </div>
-            <ArrowRight className="w-4 h-4 text-[#1F393D]/70 group-hover:translate-x-0.5 transition-transform shrink-0" />
-          </a>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('vitrine')}
-            className="w-full rounded-2xl bg-[#1F393D] hover:bg-[#142326] text-[#FBF5E6] border border-[#1F393D] px-4 py-3.5 flex items-center justify-between gap-3 shadow-sm transition-all group cursor-pointer text-left"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#E8B84B] text-[#1F393D] flex items-center justify-center shrink-0">
-                <Compass className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-bold truncate">Abrir Diário &amp; Mapa Completo</p>
-                <p className="text-[11px] text-[#FBF5E6]/70 truncate">Rota, história e hospedagens parceiras</p>
-              </div>
-            </div>
-            <ArrowRight className="w-4 h-4 text-[#E8B84B] group-hover:translate-x-0.5 transition-transform shrink-0" />
-          </button>
-        </section>
-
-        {/* Compact Interactive Route Map */}
+        {/* 1. Compact Interactive Route Map */}
         <section id="mapa-bio" className="space-y-2">
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#357F9E] px-1">
             Mapa da Estrada
@@ -236,66 +190,7 @@ export const BioLinksPage: React.FC<BioLinksPageProps> = ({
           />
         </section>
 
-        {/* 2 Official E-books Section */}
-        <section id="ebooks-bio" className="space-y-3">
-          <div className="flex items-center gap-1.5 px-1">
-            <BookOpen className="w-3.5 h-3.5 text-[#357F9E]" />
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#357F9E]">
-              E-books Oficiais
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              {
-                key: 'bio-ebook-1',
-                label: 'Livro 01',
-                title: 'Skate Nômade',
-                cover: NOMADE_MEDIA.ebookCover,
-                url: NOMADE_MEDIA.ebookUrl,
-              },
-              {
-                key: 'bio-ebook-2',
-                label: 'Livro 02',
-                title: 'Skate Nômade · Vol. 2',
-                cover: NOMADE_MEDIA.ebook2Cover,
-                url: NOMADE_MEDIA.ebook2Url,
-              },
-            ].map((book) => (
-              <a
-                key={book.key}
-                href={book.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-2xl bg-[#142326] text-[#FBF5E6] border border-[#1F393D] p-3 flex flex-col justify-between gap-3 shadow-sm hover:border-[#E8B84B] transition-colors group"
-              >
-                <div className="rounded-xl bg-[#0E1A1D] p-2 flex items-center justify-center">
-                  <img
-                    src={book.cover}
-                    alt={`Capa do E-book ${book.title}`}
-                    className="w-full max-w-[140px] aspect-[3/4] object-contain rounded-lg shadow-md group-hover:scale-[1.02] transition-transform"
-                  />
-                </div>
-                <div className="space-y-2 text-center">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8ECAE2]">
-                      {book.label}
-                    </p>
-                    <p className="text-xs sm:text-[13px] font-bold !text-[#FBF5E6] font-playfair leading-snug mt-0.5">
-                      {book.title}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center justify-center gap-1 w-full px-2.5 py-2 rounded-xl bg-[#E8B84B] group-hover:bg-[#f0c766] text-[#1F393D] text-[11px] font-bold transition-colors">
-                    Acessar
-                    <ExternalLink className="w-3 h-3" />
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        {/* Vertical 9:16 Video + Rogi Quote Card */}
+        {/* 2. Vertical 9:16 Video + Rogi Quote Card */}
         <section className="rounded-3xl bg-[#142326] text-[#FBF5E6] border border-[#1F393D] overflow-hidden shadow-md">
           <div className="sn-highway-divider bg-transparent opacity-75" aria-hidden="true" />
           <div className="p-5 sm:p-6 space-y-5 flex flex-col items-center">
@@ -324,7 +219,7 @@ export const BioLinksPage: React.FC<BioLinksPageProps> = ({
           </div>
         </section>
 
-        {/* O que é o Skate Nômade + Assinar / Divulgar Cards */}
+        {/* 3. O que é o Skate Nômade + 4. Assine + 5. Divulgue */}
         <section className="space-y-3">
           <div className="rounded-2xl bg-white/95 border border-[#1F393D]/14 p-5 space-y-2 shadow-xs">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#357F9E]">
@@ -410,7 +305,7 @@ export const BioLinksPage: React.FC<BioLinksPageProps> = ({
           </article>
         </section>
 
-        {/* 4 Advertising / Sponsorship Slots (2x2 Grid) */}
+        {/* 6. Publicidade (4 Advertising / Sponsorship Slots - 2x2 Grid) */}
         <section className="space-y-3 pt-1">
           <div className="flex items-center justify-between gap-2 px-1">
             <div>
@@ -483,6 +378,143 @@ export const BioLinksPage: React.FC<BioLinksPageProps> = ({
               );
             })}
           </div>
+        </section>
+
+        {/* 7. Os Livros (2 Official E-books Section) */}
+        <section id="ebooks-bio" className="space-y-3">
+          <div className="flex items-center gap-1.5 px-1">
+            <BookOpen className="w-3.5 h-3.5 text-[#357F9E]" />
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#357F9E]">
+              E-books Oficiais
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              {
+                key: 'bio-ebook-1',
+                label: 'Livro 01',
+                title: 'Skate Nômade',
+                cover: NOMADE_MEDIA.ebookCover,
+                url: NOMADE_MEDIA.ebookUrl,
+              },
+              {
+                key: 'bio-ebook-2',
+                label: 'Livro 02',
+                title: 'Skate Nômade · Vol. 2',
+                cover: NOMADE_MEDIA.ebook2Cover,
+                url: NOMADE_MEDIA.ebook2Url,
+              },
+            ].map((book) => (
+              <a
+                key={book.key}
+                href={book.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-2xl bg-[#142326] text-[#FBF5E6] border border-[#1F393D] p-3 flex flex-col justify-between gap-3 shadow-sm hover:border-[#E8B84B] transition-colors group"
+              >
+                <div className="rounded-xl bg-[#0E1A1D] p-2 flex items-center justify-center">
+                  <img
+                    src={book.cover}
+                    alt={`Capa do E-book ${book.title}`}
+                    className="w-full max-w-[140px] aspect-[3/4] object-contain rounded-lg shadow-md group-hover:scale-[1.02] transition-transform"
+                  />
+                </div>
+                <div className="space-y-2 text-center">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8ECAE2]">
+                      {book.label}
+                    </p>
+                    <p className="text-xs sm:text-[13px] font-bold !text-[#FBF5E6] font-playfair leading-snug mt-0.5">
+                      {book.title}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center justify-center gap-1 w-full px-2.5 py-2 rounded-xl bg-[#E8B84B] group-hover:bg-[#f0c766] text-[#1F393D] text-[11px] font-bold transition-colors">
+                    Acessar
+                    <ExternalLink className="w-3 h-3" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* 8. Redes Sociais & Abrir Diário (at the bottom of the page) */}
+        <section aria-label="Redes sociais e acesso completo" className="space-y-2.5 pt-1">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#357F9E] px-1">
+            Redes Sociais
+          </p>
+
+          <a
+            href={NOMADE_MEDIA.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full rounded-2xl bg-white border border-[#1F393D]/15 hover:border-[#357F9E] px-4 py-3.5 flex items-center justify-between gap-3 shadow-xs transition-all group"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-[#1F393D] text-[#F2C94C] flex items-center justify-center shrink-0">
+                <Instagram className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-[#1F393D] truncate">Instagram Oficial</p>
+                <p className="text-[11px] text-[#2F3E3D]/65 truncate">@skate.nomade</p>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#1F393D]/70 group-hover:translate-x-0.5 transition-transform shrink-0" />
+          </a>
+
+          <a
+            href={NOMADE_MEDIA.tiktokUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full rounded-2xl bg-white border border-[#1F393D]/15 hover:border-[#0E1A1D] px-4 py-3.5 flex items-center justify-between gap-3 shadow-xs transition-all group"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-[#0E1A1D] text-white flex items-center justify-center shrink-0">
+                <TikTokIcon className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-[#1F393D] truncate">TikTok Oficial</p>
+                <p className="text-[11px] text-[#2F3E3D]/65 truncate">@skate.nomade</p>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#1F393D]/70 group-hover:translate-x-0.5 transition-transform shrink-0" />
+          </a>
+
+          <a
+            href={NOMADE_MEDIA.youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full rounded-2xl bg-white border border-[#1F393D]/15 hover:border-[#D63B2F] px-4 py-3.5 flex items-center justify-between gap-3 shadow-xs transition-all group"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-[#D63B2F] text-white flex items-center justify-center shrink-0">
+                <Youtube className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-[#1F393D] truncate">Canal no YouTube</p>
+                <p className="text-[11px] text-[#2F3E3D]/65 truncate">@skatenomade</p>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#1F393D]/70 group-hover:translate-x-0.5 transition-transform shrink-0" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('vitrine')}
+            className="w-full rounded-2xl bg-[#1F393D] hover:bg-[#142326] text-[#FBF5E6] border border-[#1F393D] px-4 py-3.5 flex items-center justify-between gap-3 shadow-sm transition-all group cursor-pointer text-left"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-[#E8B84B] text-[#1F393D] flex items-center justify-center shrink-0">
+                <Compass className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-bold truncate">Abrir Diário &amp; Mapa Completo</p>
+                <p className="text-[11px] text-[#FBF5E6]/70 truncate">Rota, história e parceiros da estrada</p>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-[#E8B84B] group-hover:translate-x-0.5 transition-transform shrink-0" />
+          </button>
         </section>
 
         {/* Minimal Brand Label */}
